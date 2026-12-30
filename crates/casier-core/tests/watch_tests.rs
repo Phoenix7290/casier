@@ -863,9 +863,13 @@ fn multi_watch_dirs_respects_mode_and_safety_exclusions() {
     let nested_ok = code_dir.join("project");
     let nested_git = code_dir.join("project/.git");
     let nested_modules = code_dir.join("project/node_modules");
+    let nested_venv = code_dir.join("project/.venv");
+    let nested_dist = code_dir.join("project/dist");
     std::fs::create_dir_all(&nested_ok).expect("mkdir project");
     std::fs::create_dir_all(&nested_git).expect("mkdir .git");
     std::fs::create_dir_all(&nested_modules).expect("mkdir node_modules");
+    std::fs::create_dir_all(&nested_venv).expect("mkdir .venv");
+    std::fs::create_dir_all(&nested_dist).expect("mkdir dist");
 
     let dl_file = dirs.downloads.join("photo.png");
     let code_file = nested_ok.join("notes.md");
@@ -874,6 +878,8 @@ fn multi_watch_dirs_respects_mode_and_safety_exclusions() {
     let pem_file = nested_ok.join("cert.pem");
     let git_file = nested_git.join("config");
     let mod_file = nested_modules.join("pkg.js");
+    let venv_file = nested_venv.join("pyvenv.cfg");
+    let dist_file = nested_dist.join("bundle.js");
     let sym_file = nested_ok.join("link.md");
 
     for f in [
@@ -884,6 +890,8 @@ fn multi_watch_dirs_respects_mode_and_safety_exclusions() {
         &pem_file,
         &git_file,
         &mod_file,
+        &venv_file,
+        &dist_file,
     ] {
         std::fs::write(f, b"hello").expect("write test file");
     }
@@ -923,5 +931,7 @@ fn multi_watch_dirs_respects_mode_and_safety_exclusions() {
     assert!(!ready.iter().any(|r| r.path == pem_file));
     assert!(!ready.iter().any(|r| r.path == git_file));
     assert!(!ready.iter().any(|r| r.path == mod_file));
+    assert!(!ready.iter().any(|r| r.path == venv_file));
+    assert!(!ready.iter().any(|r| r.path == dist_file));
     assert!(!ready.iter().any(|r| r.path == sym_file));
 }

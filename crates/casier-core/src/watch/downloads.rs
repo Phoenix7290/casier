@@ -32,6 +32,13 @@ const PROTECTED_DIRS: &[&str] = &[
     ".gnupg",
     "node_modules",
     "target",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "dist",
+    "build",
+    ".next",
+    ".cache",
 ];
 
 /// Secret file extensions always ignored regardless of `ignore_globs`.
